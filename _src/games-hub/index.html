@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KLAVTAR Lab Games</title>
+<meta name="description" content="Games made by KLAVTAR Lab: browser games, board games and AI pets. Play CraftyKrafts and Tochki: Osada in your browser.">
+<link rel="canonical" href="https://games.klavtarlab.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KLAVTAR Lab Games">
+<meta property="og:description" content="Browser games, board games and AI pets made by KLAVTAR Lab in Łódź.">
+<meta property="og:url" content="https://games.klavtarlab.com/">
+<meta property="og:image" content="https://games.klavtarlab.com/_hub/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#edeff2">
+<link rel="icon" href="/_hub/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#edeff2;--surface:#f8f9fb;--ink:#12151c;--graphite:#535a68;--line:#d2d6de;--line-strong:#aab0bc;
+  --signal:#2f3beb;--live:#0e9f62;--dev:#7a5af8;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;--text:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px;--gutter:clamp(16px,4vw,40px);--ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;margin:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 16px var(--display);letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:28px;height:28px}
+.brand small{font-weight:400;color:var(--graphite)}
+.top-links{margin-left:auto;display:flex;align-items:center;gap:18px}
+.top-links a.home{font-size:14.5px;color:var(--graphite);text-decoration:none}
+.top-links a.home:hover{color:var(--ink)}
+.langs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.langs button{font:500 12.5px var(--text);border:0;background:none;padding:5px 9px;border-radius:999px;color:var(--graphite);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media(max-width:560px){.top-links a.home{display:none}}
+
+/* hero */
+.hero{padding:clamp(44px,7vw,92px) 0 clamp(28px,4vw,44px)}
+.hero h1{font-size:clamp(2.3rem,6vw,5rem);line-height:1;letter-spacing:-.045em;max-width:14ch}
+.hero p{margin:22px 0 0;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--graphite);max-width:56ch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.filters button{font:500 14.5px var(--text);padding:10px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background .2s,color .2s,border-color .2s}
+.filters button span{font-size:12.5px;color:var(--graphite)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button[aria-pressed="true"] span{color:#b7bdca}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);padding-bottom:clamp(64px,9vw,120px)}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.card.out{display:none}
+.card.enter{opacity:0;transform:translateY(10px)}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .cover{flex:1.35;aspect-ratio:auto;min-height:340px}
+.card.wide .body{flex:1}
+.cover{position:relative;aspect-ratio:16/10;background:#dfe3ea;overflow:hidden;border-bottom:1px solid var(--line)}
+.card.wide .cover{border-bottom:0;border-right:1px solid var(--line)}
+.cover img,.cover svg{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+a.cover:hover img,a.cover:hover svg{transform:scale(1.03)}
+.status{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:7px;font:500 13px var(--text);padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--graphite)}
+.status.live i{background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent)}
+.status.soon i{background:var(--signal)}
+.status.dev i{background:var(--dev)}
+.body{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:14px}
+.body h2{font-size:clamp(1.45rem,2.3vw,2rem);letter-spacing:-.035em;line-height:1.05}
+.body .kind{margin:-6px 0 0;font-size:14.5px;color:var(--graphite)}
+.body p.desc{margin:0;max-width:58ch}
+.meta{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:1px solid var(--line)}
+.meta div{padding:10px 12px 0 0}
+.meta dt{font-size:12.5px;color:var(--graphite)}
+.meta dd{margin:2px 0 0;font-size:14.5px;line-height:1.35}
+.actions{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--text);padding:14px 20px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--signal);border-color:var(--signal)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.note{font-size:13.5px;color:var(--graphite)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.card.wide{flex-direction:column}.card.wide .cover{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* footer */
+.foot{background:var(--ink);color:#8d94a4;font-size:14px}
+.foot-row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding:28px 0 34px}
+.foot a{color:#d5d9e2;text-decoration:none}
+.foot a:hover{color:#fff}
+
+/* yubi blink: the one ambient motion on the page */
+.yubi-lid{transform-box:fill-box;transform-origin:center top;animation:blink 5.5s infinite}
+.yubi-eye{animation:look 7s var(--ease) infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes look{0%,30%{transform:translate(0,0)}38%,55%{transform:translate(6px,-2px)}63%,80%{transform:translate(-5px,2px)}88%,100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="KLAVTAR Lab Games">
+      <svg viewBox="-16 -16 32 32" aria-hidden="true">__MARK__</svg>
+      <span>KLAVTAR <small id="t-brand">Games</small></span>
+    </a>
+    <div class="top-links">
+      <a class="home" href="https://klavtarlab.com" id="t-home">klavtarlab.com</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="pl">PL</button><button type="button" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero"><div class="wrap">
+    <h1 id="t-h1">Games we make</h1>
+    <p id="t-lead"></p>
+    <div class="filters" role="group" id="filters"></div>
+  </div></section>
+  <section class="wrap grid" id="grid" aria-live="polite"></section>
+  <noscript><div class="wrap" style="padding-bottom:60px"><p><a href="/craftykrafts/">CraftyKrafts</a> · <a href="/tochki-osada/">Tochki: Osada</a> · <a href="https://yubozi.com">YUBOZI</a></p></div></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div id="t-foot"></div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://klavtarlab.com">klavtarlab.com</a><a href="mailto:klavtarlab@gmail.com">klavtarlab@gmail.com</a></div>
+  </div>
+</footer>
+
+<template id="svg-crafty">
+<svg viewBox="0 -60 480 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect y="-60" width="480" height="380" fill="#f6f7fa"/>
+  <rect x="0" y="236" width="480" height="84" fill="#eceef3"/>
+  <path d="M0 236H480" stroke="#d6dae2" stroke-width="2"/>
+  <!-- portal -->
+  <ellipse cx="78" cy="176" rx="40" ry="60" fill="#e5ddff"/>
+  <ellipse cx="78" cy="176" rx="40" ry="60" fill="none" stroke="#7a5af8" stroke-width="7"/>
+  <ellipse cx="78" cy="176" rx="24" ry="40" fill="none" stroke="#b6a4ff" stroke-width="3" stroke-dasharray="6 8"/>
+  <!-- blocks -->
+  <g stroke="#12151c" stroke-width="2">
+    <rect x="184" y="204" width="32" height="32" fill="#c68a4e"/><rect x="216" y="204" width="32" height="32" fill="#adb5bd"/><rect x="248" y="204" width="32" height="32" fill="#c68a4e"/>
+    <rect x="216" y="172" width="32" height="32" fill="#69b34c"/><rect x="248" y="172" width="32" height="32" fill="#adb5bd"/>
+    <rect x="248" y="140" width="32" height="32" fill="#ffe066"/>
+    <rect x="352" y="204" width="32" height="32" fill="#74808f"/><rect x="384" y="204" width="32" height="32" fill="#74808f"/>
+  </g>
+  <path d="M190 212h20M222 182h20M254 150h20" stroke="#12151c" stroke-opacity=".25" stroke-width="2"/>
+  <!-- tree -->
+  <rect x="428" y="196" width="10" height="40" fill="#8a5a2b"/>
+  <circle cx="433" cy="182" r="24" fill="#40c057" stroke="#12151c" stroke-width="2"/>
+  <!-- bomb on steel -->
+  <circle cx="384" cy="186" r="17" fill="#12151c"/>
+  <path d="M394 172q8 -12 18 -8" fill="none" stroke="#868e96" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="413" cy="163" r="5" fill="#ffa94d"/><circle cx="413" cy="163" r="2.5" fill="#fff3bf"/>
+  <circle cx="378" cy="180" r="4" fill="#fff" fill-opacity=".35"/>
+  <!-- character -->
+  <g transform="translate(130 182)">
+    <path d="M18 -6v-12" stroke="#12151c" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="-21" r="5" fill="#ffd43b" stroke="#12151c" stroke-width="2"/>
+    <rect x="0" y="-6" width="36" height="46" rx="9" fill="#7a5af8" stroke="#12151c" stroke-width="2.5"/>
+    <rect x="6" y="1" width="24" height="17" rx="5" fill="#fff" stroke="#12151c" stroke-width="2"/>
+    <circle cx="13" cy="9.5" r="2.6" fill="#12151c"/><circle cx="23" cy="9.5" r="2.6" fill="#12151c"/>
+    <rect x="4" y="40" width="10" height="14" rx="3" fill="#12151c"/><rect x="22" y="40" width="10" height="14" rx="3" fill="#12151c"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-yubi">
+<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="ybg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#ffe3c7"/></radialGradient>
+    <radialGradient id="yfur" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#8fd3c9"/><stop offset="1" stop-color="#3bb3a3"/></radialGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#ybg)"/>
+  <!-- device -->
+  <rect x="140" y="30" width="200" height="200" rx="34" fill="#232733"/>
+  <rect x="152" y="42" width="176" height="176" rx="26" fill="#0f1218"/>
+  <g transform="translate(240 130)">
+    <path id="yfurpath" fill="url(#yfur)" stroke="#2a9384" stroke-width="2" d="__FUR__"/>
+    <g class="yubi-eye">
+      <circle cx="-30" cy="-6" r="25" fill="#fff"/><circle cx="30" cy="-6" r="25" fill="#fff"/>
+      <circle cx="-26" cy="-4" r="13" fill="#1b1e2b"/><circle cx="34" cy="-4" r="13" fill="#1b1e2b"/>
+      <circle cx="-21" cy="-10" r="4.5" fill="#fff"/><circle cx="39" cy="-10" r="4.5" fill="#fff"/>
+    </g>
+    <rect class="yubi-lid" x="-56" y="-32" width="52" height="52" rx="26" fill="#3bb3a3"/>
+    <rect class="yubi-lid" x="4" y="-32" width="52" height="52" rx="26" fill="#3bb3a3"/>
+    <path d="M-12 34q12 10 24 0" fill="none" stroke="#1b1e2b" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-50" cy="28" rx="9" ry="5" fill="#ff8fa3" fill-opacity=".7"/><ellipse cx="50" cy="28" rx="9" ry="5" fill="#ff8fa3" fill-opacity=".7"/>
+  </g>
+  <!-- phone + drawing -->
+  <rect x="356" y="120" width="74" height="132" rx="14" fill="#232733"/>
+  <rect x="362" y="128" width="62" height="116" rx="9" fill="#fff"/>
+  <path d="M374 214q8 -22 18 -8t16 -10" fill="none" stroke="#ff922b" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="380" cy="160" r="10" fill="none" stroke="#4dabf7" stroke-width="3"/>
+  <rect x="60" y="196" width="66" height="56" rx="6" fill="#fff" stroke="#e5d3bd" stroke-width="2" transform="rotate(-8 93 224)"/>
+  <path d="M74 236q10 -26 22 -4t20 -8" fill="none" stroke="#7a5af8" stroke-width="4" stroke-linecap="round" transform="rotate(-8 93 224)"/>
+</svg>
+</template>
+
+<template id="svg-kino">
+<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="kspot" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#3a3f58"/><stop offset="1" stop-color="#151827"/></radialGradient></defs>
+  <rect width="480" height="300" fill="url(#kspot)"/>
+  <!-- film strip -->
+  <g transform="rotate(-10 240 150)">
+    <rect x="-20" y="222" width="520" height="54" fill="#0c0e17"/>
+    <g fill="#f8f9fb" fill-opacity=".85">__HOLES__</g>
+    <g fill="#2f3beb" fill-opacity=".55"><rect x="20" y="234" width="70" height="30" rx="3"/><rect x="104" y="234" width="70" height="30" rx="3" fill="#ffa94d" fill-opacity=".6"/><rect x="188" y="234" width="70" height="30" rx="3" fill="#e64980" fill-opacity=".55"/><rect x="272" y="234" width="70" height="30" rx="3"/><rect x="356" y="234" width="70" height="30" rx="3" fill="#40c057" fill-opacity=".5"/></g>
+  </g>
+  <!-- clapperboard -->
+  <g transform="translate(110 70)">
+    <rect x="0" y="40" width="190" height="120" rx="8" fill="#f8f9fb"/>
+    <path d="M0 40h190" stroke="#12151c" stroke-width="3"/>
+    <g transform="rotate(-14 0 40)">
+      <rect x="0" y="8" width="190" height="32" rx="5" fill="#12151c"/>
+      <path d="M18 8l22 32M62 8l22 32M106 8l22 32M150 8l22 32" stroke="#f8f9fb" stroke-width="12"/>
+    </g>
+    <rect x="0" y="40" width="190" height="26" fill="#12151c"/>
+    <path d="M30 66l18 -26M74 66l18 -26M118 66l18 -26M162 66l18 -26" stroke="#f8f9fb" stroke-width="12"/>
+    <rect x="0" y="40" width="190" height="120" rx="8" fill="none" stroke="#12151c" stroke-width="3"/>
+    <path d="M16 96h70M16 124h120M104 96h70" stroke="#aab0bc" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- d10 -->
+  <g transform="translate(360 112)">
+    <path d="M0 -50L42 -10L26 40L-26 40L-42 -10Z" fill="#7a5af8" stroke="#12151c" stroke-width="3"/>
+    <path d="M0 -50L0 4M-42 -10L0 4L42 -10M0 4L-26 40M0 4L26 40" stroke="#12151c" stroke-width="2.5" fill="none" stroke-opacity=".55"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="20" font-weight="600" fill="#fff">7</text>
+  </g>
+</svg>
+</template>
+
+<script>
+(() => {
+  const GAMES = [
+    { id: "craftykrafts", status: "live", wide: true, cover: "svg-crafty", href: "/craftykrafts/",
+      i18n: {
+        en: { kind: "Online browser sandbox, 2D platformer", desc: "One shared white room and one player inside. Build, craft from more than 360 items, raise pets and plants, dig into the underground world — or blow it all up with a bomb. Everyone else waits for their turn in the hallway, where you can explore, swap places in the queue and invite a friend to play as a pair.", meta: [["Players", "1 in the room, or 2 with a friend"], ["Access", "By invitation"], ["Platform", "Browser, desktop and phone"], ["Languages", "EN, PL, RU, UK, BE"]], cta: "Play", note: "You need an invitation code from someone who already plays." },
+        pl: { kind: "Przeglądarkowa piaskownica online, platformówka 2D", desc: "Jeden wspólny biały pokój i jeden gracz w środku. Buduj, craftuj z ponad 360 przedmiotów, hoduj zwierzaki i rośliny, kop w podziemiach — albo wysadź wszystko bombą. Pozostali czekają na swoją kolej w przedpokoju, gdzie można zwiedzać, zamieniać się miejscami w kolejce i zaprosić znajomego do gry we dwoje.", meta: [["Gracze", "1 w pokoju albo 2 ze znajomym"], ["Dostęp", "Na zaproszenie"], ["Platforma", "Przeglądarka, komputer i telefon"], ["Języki", "EN, PL, RU, UK, BE"]], cta: "Graj", note: "Potrzebny jest kod zaproszenia od kogoś, kto już gra." },
+        ru: { kind: "Онлайн-песочница в браузере, 2D-платформер", desc: "Одна общая белая комната и один игрок внутри. Строй, крафти из более чем 360 предметов, заводи питомцев и растения, копай подземный мир — или взорви всё бомбой. Остальные ждут своей очереди в прихожей: там можно исследовать уровень, меняться местами в очереди и позвать друга играть вдвоём.", meta: [["Игроки", "1 в комнате или 2 с другом"], ["Доступ", "По приглашению"], ["Платформа", "Браузер, компьютер и телефон"], ["Языки", "EN, PL, RU, UK, BE"]], cta: "Играть", note: "Нужен код приглашения от того, кто уже играет." } } },
+    { id: "tochki", status: "live", cover: "img", img: "/_hub/tochki.webp", href: "/tochki-osada/",
+      i18n: {
+        en: { name: "Tochki: Osada", kind: "Turn-based strategy on graph paper", desc: "Based on the classic game of dots. Place dots on the intersections, build palisades between your own dots and reinforce closed loops with stone. Surrounded groves and quarries bring wood and stone every turn.", meta: [["Players", "Several at one screen"], ["Access", "Free, no sign-up"], ["Themes", "5 board styles"], ["Language", "RU"]], cta: "Play" },
+        pl: { name: "Tochki: Osada", kind: "Strategia turowa na kartce w kratkę", desc: "Na motywach klasycznej gry w kropki. Stawiaj kropki na przecięciach, buduj palisady między swoimi kropkami i wzmacniaj zamknięte kontury kamieniem. Otoczone gaje i kamieniołomy co turę dają drewno i kamień.", meta: [["Gracze", "Kilku przy jednym ekranie"], ["Dostęp", "Za darmo, bez rejestracji"], ["Motywy", "5 stylów planszy"], ["Język", "RU"]], cta: "Graj" },
+        ru: { name: "Точки: Осада", kind: "Пошаговая стратегия на листе в клетку", desc: "По мотивам классической игры в точки. Ставьте точки на пересечениях, стройте частокол между своими точками и одевайте замкнутые контуры в камень. Окружённые рощи и каменоломни приносят дерево и камень каждый ход.", meta: [["Игроки", "Несколько за одним экраном"], ["Доступ", "Бесплатно, без регистрации"], ["Темы", "5 стилей поля"], ["Язык", "RU"]], cta: "Играть" } } },
+    { id: "yubozi", status: "soon", cover: "img", img: "/_hub/yubozi.webp", href: "https://yubozi.com", external: true,
+      i18n: {
+        en: { name: "YUBOZI", kind: "Family card game with an AI app", desc: "A child draws a creature, and the app brings it to life. Screen-free play at the table, then the creature lives on in the phone. A gentle first introduction to AI for kids.", meta: [["Players", "Family, parent and child"], ["Age", "5–10"], ["Format", "Cards and app"], ["Launch", "Kickstarter, coming soon"]], cta: "Join the waitlist" },
+        pl: { name: "YUBOZI", kind: "Rodzinna gra karciana z aplikacją AI", desc: "Dziecko rysuje stworka, a aplikacja go ożywia. Najpierw zabawa przy stole bez ekranu, potem stworek żyje dalej w telefonie. Łagodne pierwsze spotkanie dziecka ze sztuczną inteligencją.", meta: [["Gracze", "Rodzina, rodzic i dziecko"], ["Wiek", "5–10"], ["Format", "Karty i aplikacja"], ["Start", "Kickstarter, wkrótce"]], cta: "Zapisz się na listę" },
+        ru: { name: "YUBOZI", kind: "Семейная карточная игра с ИИ-приложением", desc: "Ребёнок рисует существо, а приложение его оживляет. Сначала игра за столом без экранов, потом существо продолжает жить в телефоне. Мягкое первое знакомство детей с ИИ.", meta: [["Игроки", "Семья, родитель и ребёнок"], ["Возраст", "5–10"], ["Формат", "Карты и приложение"], ["Запуск", "Kickstarter, скоро"]], cta: "В лист ожидания" } } },
+    { id: "yubi", status: "dev", cover: "svg-yubi",
+      i18n: {
+        en: { name: "Yubi", kind: "AI pet on a pocket device and a phone", desc: "A new take on the Tamagotchi. Yubi hatches from an egg, talks out loud and asks for food and things that the child draws on paper and scans with a phone. Its little house fills up as it grows.", meta: [["For", "Kids 6–12"], ["Device", "ESP32 screen and a phone"], ["Talks", "By voice, with AI"]] },
+        pl: { name: "Yubi", kind: "Zwierzak AI na kieszonkowym urządzeniu i telefonie", desc: "Nowe spojrzenie na Tamagotchi. Yubi wykluwa się z jajka, mówi na głos i prosi o jedzenie i rzeczy, które dziecko rysuje na kartce i skanuje telefonem. Jego domek zapełnia się, gdy Yubi rośnie.", meta: [["Dla", "Dzieci 6–12"], ["Urządzenie", "Ekran ESP32 i telefon"], ["Rozmowa", "Głosem, z AI"]] },
+        ru: { name: "Юби", kind: "ИИ-питомец на карманном устройстве и телефоне", desc: "Тамагочи нового поколения. Юби вылупляется из яйца, разговаривает вслух и просит еду и вещи, которые ребёнок рисует на бумаге и сканирует телефоном. По мере роста его домик наполняется.", meta: [["Для кого", "Дети 6–12"], ["Устройство", "Экран на ESP32 и телефон"], ["Общение", "Голосом, с ИИ"]] } } },
+    { id: "kino", status: "dev", cover: "svg-kino",
+      i18n: {
+        en: { name: "Film Studio", kind: "Semi-cooperative board game", desc: "The writer, producer, director and actors make a film together over ten weeks of play, each with their own goals and money. At the end the app cuts a trailer from what you shot. Working title.", meta: [["Players", "4–6"], ["Format", "Board game and app"], ["Launch", "Kickstarter planned"]] },
+        pl: { name: "Studio Filmowe", kind: "Półkooperacyjna gra planszowa", desc: "Scenarzysta, producent, reżyser i aktorzy przez dziesięć tygodni gry wspólnie kręcą film, każdy z własnymi celami i pieniędzmi. Na koniec aplikacja montuje zwiastun z tego, co nakręciliście. Tytuł roboczy.", meta: [["Gracze", "4–6"], ["Format", "Planszówka i aplikacja"], ["Start", "Planowany Kickstarter"]] },
+        ru: { name: "Киностудия", kind: "Полукооперативная настольная игра", desc: "Сценарист, продюсер, режиссёр и актёры за десять игровых недель вместе снимают фильм, у каждого свои цели и деньги. В финале приложение монтирует трейлер из того, что вы сняли. Рабочее название.", meta: [["Игроки", "4–6"], ["Формат", "Настолка и приложение"], ["Запуск", "Планируется Kickstarter"]] } } },
+  ];
+
+  const UI = {
+    en: { brand: "Games", h1: "Games we make", lead: "Browser games, board games and AI pets from KLAVTAR Lab, the engineering team of KLAVTAR Sp. z o.o. in Łódź. Some you can play right now, others are on the way.", all: "All", live: "Play now", soon: "Coming soon", dev: "In development", st_live: "Playable", st_soon: "Coming soon", st_dev: "In development", foot: "© 2026 KLAVTAR Sp. z o.o. Games by KLAVTAR Lab.", title: "KLAVTAR Lab Games" },
+    pl: { brand: "Gry", h1: "Gry, które tworzymy", lead: "Gry przeglądarkowe, planszowe i zwierzaki AI od KLAVTAR Lab, zespołu inżynierskiego KLAVTAR Sp. z o.o. z Łodzi. W część zagrasz od razu, inne są w drodze.", all: "Wszystkie", live: "Graj teraz", soon: "Wkrótce", dev: "W produkcji", st_live: "Można grać", st_soon: "Wkrótce", st_dev: "W produkcji", foot: "© 2026 KLAVTAR Sp. z o.o. Gry od KLAVTAR Lab.", title: "Gry KLAVTAR Lab" },
+    ru: { brand: "Игры", h1: "Игры, которые мы делаем", lead: "Браузерные и настольные игры и ИИ-питомцы от KLAVTAR Lab — инженерной команды KLAVTAR Sp. z o.o. из Лодзи. В одни можно играть прямо сейчас, другие на подходе.", all: "Все", live: "Играть сейчас", soon: "Скоро", dev: "В разработке", st_live: "Можно играть", st_soon: "Скоро", st_dev: "В разработке", foot: "© 2026 KLAVTAR Sp. z o.o. Игры от KLAVTAR Lab.", title: "Игры KLAVTAR Lab" },
+  };
+
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const pick = () => {
+    const saved = store.get("kg-lang"); if (saved && UI[saved]) return saved;
+    const nav = (navigator.languages || [navigator.language || "en"]).map((l) => l.slice(0, 2).toLowerCase());
+    for (const l of nav) { if (l === "pl") return "pl"; if (["ru", "uk", "be"].includes(l)) return "ru"; if (l === "en") return "en"; }
+    return "en";
+  };
+  let lang = pick(), filter = "all";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const grid = document.getElementById("grid"), filters = document.getElementById("filters");
+
+  function cover(g, t) {
+    const inner = g.cover === "img"
+      ? `<img src="${g.img}" alt="${esc(t.name || g.id)}" width="960" height="600" loading="lazy" decoding="async">`
+      : document.getElementById(g.cover).innerHTML;
+    const st = `<span class="status ${g.status}"><i></i>${esc(UI[lang]["st_" + g.status])}</span>`;
+    return g.href
+      ? `<a class="cover" href="${g.href}"${g.external ? ' rel="noopener" target="_blank"' : ""} tabindex="-1" aria-hidden="true">${inner}${st}</a>`
+      : `<div class="cover">${inner}${st}</div>`;
+  }
+  function card(g) {
+    const t = g.i18n[lang], name = t.name || "CraftyKrafts";
+    const meta = t.meta.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+    const act = g.href ? `<div class="actions"><a class="btn ${g.status === "live" ? "primary" : "ghost"}" href="${g.href}"${g.external ? ' rel="noopener" target="_blank"' : ""}>${esc(t.cta)}</a>${t.note ? `<span class="note">${esc(t.note)}</span>` : ""}</div>` : "";
+    return `<article class="card${g.wide ? " wide" : ""}" data-status="${g.status}">${cover(g, t)}<div class="body"><h2>${esc(name)}</h2><p class="kind">${esc(t.kind)}</p><p class="desc">${esc(t.desc)}</p><dl class="meta">${meta}</dl>${act}</div></article>`;
+  }
+  function renderFilters() {
+    const u = UI[lang], count = (s) => GAMES.filter((g) => s === "all" || g.status === s).length;
+    filters.setAttribute("aria-label", u.all);
+    filters.innerHTML = ["all", "live", "soon", "dev"].filter((s) => count(s) > 0)
+      .map((s) => `<button type="button" data-f="${s}" aria-pressed="${s === filter}">${esc(u[s])}<span>${count(s)}</span></button>`).join("");
+  }
+  function applyFilter(animate) {
+    grid.querySelectorAll(".card").forEach((c, i) => {
+      const show = filter === "all" || c.dataset.status === filter;
+      c.classList.toggle("out", !show);
+      if (show && animate) { c.classList.add("enter"); setTimeout(() => c.classList.remove("enter"), 30 + i * 40); }
+    });
+  }
+  function render() {
+    const u = UI[lang];
+    document.documentElement.lang = lang;
+    document.title = u.title;
+    document.getElementById("t-brand").textContent = u.brand;
+    document.getElementById("t-h1").textContent = u.h1;
+    document.getElementById("t-lead").textContent = u.lead;
+    document.getElementById("t-foot").textContent = u.foot;
+    document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    renderFilters();
+    grid.innerHTML = GAMES.map(card).join("");
+    applyFilter(false);
+  }
+  document.querySelector(".langs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-lang]"); if (!b) return;
+    lang = b.dataset.lang; store.set("kg-lang", lang); render();
+  });
+  filters.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    filter = b.dataset.f;
+    filters.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    applyFilter(true);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

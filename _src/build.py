@@ -87,7 +87,7 @@ def head(lang, title, desc, path, og_image="/assets/og.png"):
 def header(lang, path_for):
     t = UI[lang]
     home = home_url(lang)
-    nav = "".join(f'<a href="{home}#{k}">{e(v)}</a>' for k, v in t["nav"])
+    nav = "".join(f'<a href="{k if k.startswith("http") else home + "#" + k}">{e(v)}</a>' for k, v in t["nav"])
     langs = "".join(
         f'<a href="{path_for(l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else "") + f'>{LANG_NAMES[l]}</a>'
         for l in LANGS)
@@ -110,7 +110,7 @@ def footer(lang):
   <div class="wrap footer-row">
     <div>© 2026 KLAVTAR Sp. z o.o. {e(t['footer_rights'])}</div>
     <div class="footer-legal"><span>KRS {COMPANY['krs']}</span><span>NIP {COMPANY['nip']}</span><span>REGON {COMPANY['regon']}</span><span>{e(COMPANY['address'])}</span></div>
-    <div class="footer-legal"><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a><a href="https://github.com/{COMPANY['github']}" rel="noopener">GitHub</a><a href="https://t.me/{COMPANY['telegram']}" rel="noopener">Telegram</a></div>
+    <div class="footer-legal"><a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a><a href="https://games.klavtarlab.com/">Games</a><a href="https://github.com/{COMPANY['github']}" rel="noopener">GitHub</a><a href="https://t.me/{COMPANY['telegram']}" rel="noopener">Telegram</a></div>
   </div>
 </footer>
 <script src="/assets/site.js?v={VER}" defer></script>

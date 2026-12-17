@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;margi
 .card.out{display:none}
 .card.enter{opacity:0;transform:translateY(10px)}
 .card.wide{grid-column:1/-1;flex-direction:row}
-.card.wide .cover{flex:1.35;aspect-ratio:auto;min-height:340px}
+.card.wide .cover{flex:1.7;aspect-ratio:auto;min-height:340px}
 .card.wide .body{flex:1}
 .cover{position:relative;aspect-ratio:16/10;background:#dfe3ea;overflow:hidden;border-bottom:1px solid var(--line)}
 .card.wide .cover{border-bottom:0;border-right:1px solid var(--line)}
@@ -96,11 +96,6 @@ a.cover:hover img,a.cover:hover svg{transform:scale(1.03)}
 .foot a{color:#d5d9e2;text-decoration:none}
 .foot a:hover{color:#fff}
 
-/* yubi blink: the one ambient motion on the page */
-.yubi-lid{transform-box:fill-box;transform-origin:center top;animation:blink 5.5s infinite}
-.yubi-eye{animation:look 7s var(--ease) infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
-@keyframes look{0%,30%{transform:translate(0,0)}38%,55%{transform:translate(6px,-2px)}63%,80%{transform:translate(-5px,2px)}88%,100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -137,130 +132,30 @@ a.cover:hover img,a.cover:hover svg{transform:scale(1.03)}
   </div>
 </footer>
 
-<template id="svg-crafty">
-<svg viewBox="0 -60 480 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect y="-60" width="480" height="380" fill="#f6f7fa"/>
-  <rect x="0" y="236" width="480" height="84" fill="#eceef3"/>
-  <path d="M0 236H480" stroke="#d6dae2" stroke-width="2"/>
-  <!-- portal -->
-  <ellipse cx="78" cy="176" rx="40" ry="60" fill="#e5ddff"/>
-  <ellipse cx="78" cy="176" rx="40" ry="60" fill="none" stroke="#7a5af8" stroke-width="7"/>
-  <ellipse cx="78" cy="176" rx="24" ry="40" fill="none" stroke="#b6a4ff" stroke-width="3" stroke-dasharray="6 8"/>
-  <!-- blocks -->
-  <g stroke="#12151c" stroke-width="2">
-    <rect x="184" y="204" width="32" height="32" fill="#c68a4e"/><rect x="216" y="204" width="32" height="32" fill="#adb5bd"/><rect x="248" y="204" width="32" height="32" fill="#c68a4e"/>
-    <rect x="216" y="172" width="32" height="32" fill="#69b34c"/><rect x="248" y="172" width="32" height="32" fill="#adb5bd"/>
-    <rect x="248" y="140" width="32" height="32" fill="#ffe066"/>
-    <rect x="352" y="204" width="32" height="32" fill="#74808f"/><rect x="384" y="204" width="32" height="32" fill="#74808f"/>
-  </g>
-  <path d="M190 212h20M222 182h20M254 150h20" stroke="#12151c" stroke-opacity=".25" stroke-width="2"/>
-  <!-- tree -->
-  <rect x="428" y="196" width="10" height="40" fill="#8a5a2b"/>
-  <circle cx="433" cy="182" r="24" fill="#40c057" stroke="#12151c" stroke-width="2"/>
-  <!-- bomb on steel -->
-  <circle cx="384" cy="186" r="17" fill="#12151c"/>
-  <path d="M394 172q8 -12 18 -8" fill="none" stroke="#868e96" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="413" cy="163" r="5" fill="#ffa94d"/><circle cx="413" cy="163" r="2.5" fill="#fff3bf"/>
-  <circle cx="378" cy="180" r="4" fill="#fff" fill-opacity=".35"/>
-  <!-- character -->
-  <g transform="translate(130 182)">
-    <path d="M18 -6v-12" stroke="#12151c" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="-21" r="5" fill="#ffd43b" stroke="#12151c" stroke-width="2"/>
-    <rect x="0" y="-6" width="36" height="46" rx="9" fill="#7a5af8" stroke="#12151c" stroke-width="2.5"/>
-    <rect x="6" y="1" width="24" height="17" rx="5" fill="#fff" stroke="#12151c" stroke-width="2"/>
-    <circle cx="13" cy="9.5" r="2.6" fill="#12151c"/><circle cx="23" cy="9.5" r="2.6" fill="#12151c"/>
-    <rect x="4" y="40" width="10" height="14" rx="3" fill="#12151c"/><rect x="22" y="40" width="10" height="14" rx="3" fill="#12151c"/>
-  </g>
-</svg>
-</template>
-
-<template id="svg-yubi">
-<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <radialGradient id="ybg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#ffe3c7"/></radialGradient>
-    <radialGradient id="yfur" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#8fd3c9"/><stop offset="1" stop-color="#3bb3a3"/></radialGradient>
-  </defs>
-  <rect width="480" height="300" fill="url(#ybg)"/>
-  <!-- device -->
-  <rect x="140" y="30" width="200" height="200" rx="34" fill="#232733"/>
-  <rect x="152" y="42" width="176" height="176" rx="26" fill="#0f1218"/>
-  <g transform="translate(240 130)">
-    <path id="yfurpath" fill="url(#yfur)" stroke="#2a9384" stroke-width="2" d="__FUR__"/>
-    <g class="yubi-eye">
-      <circle cx="-30" cy="-6" r="25" fill="#fff"/><circle cx="30" cy="-6" r="25" fill="#fff"/>
-      <circle cx="-26" cy="-4" r="13" fill="#1b1e2b"/><circle cx="34" cy="-4" r="13" fill="#1b1e2b"/>
-      <circle cx="-21" cy="-10" r="4.5" fill="#fff"/><circle cx="39" cy="-10" r="4.5" fill="#fff"/>
-    </g>
-    <rect class="yubi-lid" x="-56" y="-32" width="52" height="52" rx="26" fill="#3bb3a3"/>
-    <rect class="yubi-lid" x="4" y="-32" width="52" height="52" rx="26" fill="#3bb3a3"/>
-    <path d="M-12 34q12 10 24 0" fill="none" stroke="#1b1e2b" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="-50" cy="28" rx="9" ry="5" fill="#ff8fa3" fill-opacity=".7"/><ellipse cx="50" cy="28" rx="9" ry="5" fill="#ff8fa3" fill-opacity=".7"/>
-  </g>
-  <!-- phone + drawing -->
-  <rect x="356" y="120" width="74" height="132" rx="14" fill="#232733"/>
-  <rect x="362" y="128" width="62" height="116" rx="9" fill="#fff"/>
-  <path d="M374 214q8 -22 18 -8t16 -10" fill="none" stroke="#ff922b" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="380" cy="160" r="10" fill="none" stroke="#4dabf7" stroke-width="3"/>
-  <rect x="60" y="196" width="66" height="56" rx="6" fill="#fff" stroke="#e5d3bd" stroke-width="2" transform="rotate(-8 93 224)"/>
-  <path d="M74 236q10 -26 22 -4t20 -8" fill="none" stroke="#7a5af8" stroke-width="4" stroke-linecap="round" transform="rotate(-8 93 224)"/>
-</svg>
-</template>
-
-<template id="svg-kino">
-<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><radialGradient id="kspot" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#3a3f58"/><stop offset="1" stop-color="#151827"/></radialGradient></defs>
-  <rect width="480" height="300" fill="url(#kspot)"/>
-  <!-- film strip -->
-  <g transform="rotate(-10 240 150)">
-    <rect x="-20" y="222" width="520" height="54" fill="#0c0e17"/>
-    <g fill="#f8f9fb" fill-opacity=".85">__HOLES__</g>
-    <g fill="#2f3beb" fill-opacity=".55"><rect x="20" y="234" width="70" height="30" rx="3"/><rect x="104" y="234" width="70" height="30" rx="3" fill="#ffa94d" fill-opacity=".6"/><rect x="188" y="234" width="70" height="30" rx="3" fill="#e64980" fill-opacity=".55"/><rect x="272" y="234" width="70" height="30" rx="3"/><rect x="356" y="234" width="70" height="30" rx="3" fill="#40c057" fill-opacity=".5"/></g>
-  </g>
-  <!-- clapperboard -->
-  <g transform="translate(110 70)">
-    <rect x="0" y="40" width="190" height="120" rx="8" fill="#f8f9fb"/>
-    <path d="M0 40h190" stroke="#12151c" stroke-width="3"/>
-    <g transform="rotate(-14 0 40)">
-      <rect x="0" y="8" width="190" height="32" rx="5" fill="#12151c"/>
-      <path d="M18 8l22 32M62 8l22 32M106 8l22 32M150 8l22 32" stroke="#f8f9fb" stroke-width="12"/>
-    </g>
-    <rect x="0" y="40" width="190" height="26" fill="#12151c"/>
-    <path d="M30 66l18 -26M74 66l18 -26M118 66l18 -26M162 66l18 -26" stroke="#f8f9fb" stroke-width="12"/>
-    <rect x="0" y="40" width="190" height="120" rx="8" fill="none" stroke="#12151c" stroke-width="3"/>
-    <path d="M16 96h70M16 124h120M104 96h70" stroke="#aab0bc" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  <!-- d10 -->
-  <g transform="translate(360 112)">
-    <path d="M0 -50L42 -10L26 40L-26 40L-42 -10Z" fill="#7a5af8" stroke="#12151c" stroke-width="3"/>
-    <path d="M0 -50L0 4M-42 -10L0 4L42 -10M0 4L-26 40M0 4L26 40" stroke="#12151c" stroke-width="2.5" fill="none" stroke-opacity=".55"/>
-    <text x="0" y="-12" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="20" font-weight="600" fill="#fff">7</text>
-  </g>
-</svg>
-</template>
-
 <script>
 (() => {
   const GAMES = [
-    { id: "craftykrafts", status: "live", wide: true, cover: "svg-crafty", href: "/craftykrafts/",
+    { id: "craftykrafts", status: "live", wide: true, cover: "img", img: "/_hub/crafty.webp", href: "/craftykrafts/",
       i18n: {
         en: { kind: "Online browser sandbox, 2D platformer", desc: "One shared white room and one player inside. Build, craft from more than 360 items, raise pets and plants, dig into the underground world — or blow it all up with a bomb. Everyone else waits for their turn in the hallway, where you can explore, swap places in the queue and invite a friend to play as a pair.", meta: [["Players", "1 in the room, or 2 with a friend"], ["Access", "By invitation"], ["Platform", "Browser, desktop and phone"], ["Languages", "EN, PL, RU, UK, BE"]], cta: "Play", note: "You need an invitation code from someone who already plays." },
         pl: { kind: "Przeglądarkowa piaskownica online, platformówka 2D", desc: "Jeden wspólny biały pokój i jeden gracz w środku. Buduj, craftuj z ponad 360 przedmiotów, hoduj zwierzaki i rośliny, kop w podziemiach — albo wysadź wszystko bombą. Pozostali czekają na swoją kolej w przedpokoju, gdzie można zwiedzać, zamieniać się miejscami w kolejce i zaprosić znajomego do gry we dwoje.", meta: [["Gracze", "1 w pokoju albo 2 ze znajomym"], ["Dostęp", "Na zaproszenie"], ["Platforma", "Przeglądarka, komputer i telefon"], ["Języki", "EN, PL, RU, UK, BE"]], cta: "Graj", note: "Potrzebny jest kod zaproszenia od kogoś, kto już gra." },
         ru: { kind: "Онлайн-песочница в браузере, 2D-платформер", desc: "Одна общая белая комната и один игрок внутри. Строй, крафти из более чем 360 предметов, заводи питомцев и растения, копай подземный мир — или взорви всё бомбой. Остальные ждут своей очереди в прихожей: там можно исследовать уровень, меняться местами в очереди и позвать друга играть вдвоём.", meta: [["Игроки", "1 в комнате или 2 с другом"], ["Доступ", "По приглашению"], ["Платформа", "Браузер, компьютер и телефон"], ["Языки", "EN, PL, RU, UK, BE"]], cta: "Играть", note: "Нужен код приглашения от того, кто уже играет." } } },
-    { id: "tochki", status: "live", cover: "img", img: "/_hub/tochki.webp", href: "/tochki-osada/",
+    { id: "tochki", status: "live", cover: "img", img: "/_hub/tochki.webp?v=2", href: "/tochki-osada/",
       i18n: {
         en: { name: "Tochki: Osada", kind: "Turn-based strategy on graph paper", desc: "Based on the classic game of dots. Place dots on the intersections, build palisades between your own dots and reinforce closed loops with stone. Surrounded groves and quarries bring wood and stone every turn.", meta: [["Players", "Several at one screen"], ["Access", "Free, no sign-up"], ["Themes", "5 board styles"], ["Language", "RU"]], cta: "Play" },
         pl: { name: "Tochki: Osada", kind: "Strategia turowa na kartce w kratkę", desc: "Na motywach klasycznej gry w kropki. Stawiaj kropki na przecięciach, buduj palisady między swoimi kropkami i wzmacniaj zamknięte kontury kamieniem. Otoczone gaje i kamieniołomy co turę dają drewno i kamień.", meta: [["Gracze", "Kilku przy jednym ekranie"], ["Dostęp", "Za darmo, bez rejestracji"], ["Motywy", "5 stylów planszy"], ["Język", "RU"]], cta: "Graj" },
         ru: { name: "Точки: Осада", kind: "Пошаговая стратегия на листе в клетку", desc: "По мотивам классической игры в точки. Ставьте точки на пересечениях, стройте частокол между своими точками и одевайте замкнутые контуры в камень. Окружённые рощи и каменоломни приносят дерево и камень каждый ход.", meta: [["Игроки", "Несколько за одним экраном"], ["Доступ", "Бесплатно, без регистрации"], ["Темы", "5 стилей поля"], ["Язык", "RU"]], cta: "Играть" } } },
-    { id: "yubozi", status: "soon", cover: "img", img: "/_hub/yubozi.webp", href: "https://yubozi.com", external: true,
+    { id: "yubozi", status: "soon", cover: "img", img: "/_hub/yubozi.webp?v=2", href: "https://yubozi.com", external: true,
       i18n: {
         en: { name: "YUBOZI", kind: "Family card game with an AI app", desc: "A child draws a creature, and the app brings it to life. Screen-free play at the table, then the creature lives on in the phone. A gentle first introduction to AI for kids.", meta: [["Players", "Family, parent and child"], ["Age", "5–10"], ["Format", "Cards and app"], ["Launch", "Kickstarter, coming soon"]], cta: "Join the waitlist" },
         pl: { name: "YUBOZI", kind: "Rodzinna gra karciana z aplikacją AI", desc: "Dziecko rysuje stworka, a aplikacja go ożywia. Najpierw zabawa przy stole bez ekranu, potem stworek żyje dalej w telefonie. Łagodne pierwsze spotkanie dziecka ze sztuczną inteligencją.", meta: [["Gracze", "Rodzina, rodzic i dziecko"], ["Wiek", "5–10"], ["Format", "Karty i aplikacja"], ["Start", "Kickstarter, wkrótce"]], cta: "Zapisz się na listę" },
         ru: { name: "YUBOZI", kind: "Семейная карточная игра с ИИ-приложением", desc: "Ребёнок рисует существо, а приложение его оживляет. Сначала игра за столом без экранов, потом существо продолжает жить в телефоне. Мягкое первое знакомство детей с ИИ.", meta: [["Игроки", "Семья, родитель и ребёнок"], ["Возраст", "5–10"], ["Формат", "Карты и приложение"], ["Запуск", "Kickstarter, скоро"]], cta: "В лист ожидания" } } },
-    { id: "yubi", status: "dev", cover: "svg-yubi",
+    { id: "yubi", status: "dev", cover: "img", img: "/_hub/yubi.webp",
       i18n: {
         en: { name: "Yubi", kind: "AI pet on a pocket device and a phone", desc: "A new take on the Tamagotchi. Yubi hatches from an egg, talks out loud and asks for food and things that the child draws on paper and scans with a phone. Its little house fills up as it grows.", meta: [["For", "Kids 6–12"], ["Device", "ESP32 screen and a phone"], ["Talks", "By voice, with AI"]] },
         pl: { name: "Yubi", kind: "Zwierzak AI na kieszonkowym urządzeniu i telefonie", desc: "Nowe spojrzenie na Tamagotchi. Yubi wykluwa się z jajka, mówi na głos i prosi o jedzenie i rzeczy, które dziecko rysuje na kartce i skanuje telefonem. Jego domek zapełnia się, gdy Yubi rośnie.", meta: [["Dla", "Dzieci 6–12"], ["Urządzenie", "Ekran ESP32 i telefon"], ["Rozmowa", "Głosem, z AI"]] },
         ru: { name: "Юби", kind: "ИИ-питомец на карманном устройстве и телефоне", desc: "Тамагочи нового поколения. Юби вылупляется из яйца, разговаривает вслух и просит еду и вещи, которые ребёнок рисует на бумаге и сканирует телефоном. По мере роста его домик наполняется.", meta: [["Для кого", "Дети 6–12"], ["Устройство", "Экран на ESP32 и телефон"], ["Общение", "Голосом, с ИИ"]] } } },
-    { id: "kino", status: "dev", cover: "svg-kino",
+    { id: "kino", status: "dev", cover: "img", img: "/_hub/kino.webp",
       i18n: {
         en: { name: "Film Studio", kind: "Semi-cooperative board game", desc: "The writer, producer, director and actors make a film together over ten weeks of play, each with their own goals and money. At the end the app cuts a trailer from what you shot. Working title.", meta: [["Players", "4–6"], ["Format", "Board game and app"], ["Launch", "Kickstarter planned"]] },
         pl: { name: "Studio Filmowe", kind: "Półkooperacyjna gra planszowa", desc: "Scenarzysta, producent, reżyser i aktorzy przez dziesięć tygodni gry wspólnie kręcą film, każdy z własnymi celami i pieniędzmi. Na koniec aplikacja montuje zwiastun z tego, co nakręciliście. Tytuł roboczy.", meta: [["Gracze", "4–6"], ["Format", "Planszówka i aplikacja"], ["Start", "Planowany Kickstarter"]] },
@@ -286,7 +181,7 @@ a.cover:hover img,a.cover:hover svg{transform:scale(1.03)}
 
   function cover(g, t) {
     const inner = g.cover === "img"
-      ? `<img src="${g.img}" alt="${esc(t.name || g.id)}" width="960" height="600" loading="lazy" decoding="async">`
+      ? `<img src="${g.img}" alt="${esc(t.name || "CraftyKrafts")}" width="960" height="600" loading="lazy" decoding="async">`
       : document.getElementById(g.cover).innerHTML;
     const st = `<span class="status ${g.status}"><i></i>${esc(UI[lang]["st_" + g.status])}</span>`;
     return g.href

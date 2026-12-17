@@ -20,7 +20,7 @@ holes = "".join(f'<rect x="{x}" y="226" width="10" height="7" rx="1.5"/><rect x=
 html = html.replace("__MARK__", mark).replace("__FUR__", fur).replace("__HOLES__", holes)
 favicon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32">' + mark.replace("currentColor", "#12151c") + "</svg>"
 assets = {"/_hub/favicon.svg": ("image/svg+xml", favicon.encode())}
-for name, ctype in [("tochki.webp", "image/webp"), ("yubozi.webp", "image/webp"), ("og.png", "image/png")]:
+for name, ctype in [("crafty.webp", "image/webp"), ("tochki.webp", "image/webp"), ("yubozi.webp", "image/webp"), ("yubi.webp", "image/webp"), ("kino.webp", "image/webp"), ("og.png", "image/png")]:
     p = os.path.join(H, "img", name)
     if os.path.exists(p):
         assets["/_hub/" + name] = (ctype, open(p, "rb").read())
